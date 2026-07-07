@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>br.com.neosolar</groupId>
+    <artifactId>sankhya-central-compras-evento</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Evento Programavel - Central de Compras (Sankhya)</name>
+    <description>
+        Evento Programável Java para o ERP Sankhya: preenchimento automático
+        dos campos Finalidade da Operação e Natureza no cabeçalho da tela
+        Central de Compras, com base no Tipo de Operação selecionado.
+    </description>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!--
+        As bibliotecas do Sankhya (com.sankhya.*) são proprietárias e não
+        estão disponíveis em repositórios públicos Maven (Central, etc.).
+        Elas são normalmente encontradas nos diretórios de instalação do
+        próprio ERP (ex.: pasta "lib" do servidor de aplicação Sankhya).
+
+        Para compilar este projeto localmente:
+        1. Copie os JARs necessários do Sankhya (ex.: sankhya-jape.jar,
+           sankhya-extensions.jar) para a pasta "libs/" deste repositório.
+        2. As dependências abaixo referenciam esses JARs via scope "system".
+
+        Isso é apenas para fins de compilação/portfólio; em produção, o
+        próprio ambiente Sankhya já disponibiliza essas classes em tempo
+        de execução.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>com.sankhya</groupId>
+            <artifactId>sankhya-jape</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/sankhya-jape.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.sankhya</groupId>
+            <artifactId>sankhya-extensions</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/sankhya-extensions.jar</systemPath>
+        </dependency>
+    </dependencies>
+</project>
